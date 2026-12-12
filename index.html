@@ -1594,6 +1594,10 @@
       background-image: radial-gradient(ellipse 60% 45% at 50% 62%, rgba(244,241,234,0.06), rgba(244,241,234,0) 70%), image-set(url("assets/portrait-cutout-620.webp") 1x, url("assets/portrait-cutout-620.webp") 2x, url("assets/portrait-cutout.webp") 3x);
     }
   }
+
+  /* ================= CHECKLIST FIXES (2026-11-26) ================= */
+  /* booking form: button locked while sending (no double sends) */
+  .speak-submit button:disabled{ opacity: .6; cursor: progress; }
 </style>
 
 <!-- Privacy-friendly analytics by Plausible -->
@@ -2518,8 +2522,12 @@
   var form = document.querySelector('.speak-form');
   if(!form) return;
   var status = form.querySelector('.speak-status');
+  var btn = form.querySelector('button[type="submit"]');
+  function unlock(){ if(btn){ btn.disabled = false; btn.removeAttribute('aria-busy'); } }
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(btn && btn.disabled) return;
+    if(btn){ btn.disabled = true; btn.setAttribute('aria-busy','true'); }
     status.textContent = 'Sending...';
     fetch('https://api.web3forms.com/submit', { method:'POST', body:new FormData(form) })
       .then(function(r){ return r.json(); })
@@ -2534,7 +2542,8 @@
       })
       .catch(function(){
         status.textContent = 'Something went wrong. Please email team@janbeger.ai.';
-      });
+      })
+      .then(unlock);
   });
 })();
 </script>
