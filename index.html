@@ -236,6 +236,34 @@
     },
     {
       "@type": "Event",
+      "name": "BIR AI Congress 2027",
+      "startDate": "2027-04-22",
+      "endDate": "2027-04-22",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "location": {
+        "@type": "Place",
+        "name": "Royal National Hotel",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "38-51 Bedford Way",
+          "postalCode": "WC1H 0DG",
+          "addressLocality": "London",
+          "addressCountry": "GB"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "British Institute of Radiology",
+        "url": "https://www.bir.org.uk/"
+      },
+      "url": "https://www.mybir.org.uk/l/s/community-event?language=en_US&id=a17QC00006SJaOpYAL",
+      "performer": {
+        "@id": "https://janbeger.ai/#jan"
+      }
+    },
+    {
+      "@type": "Event",
       "name": "AIMed Global Forum 2027: From code to clinic",
       "startDate": "2027-05-06",
       "endDate": "2027-05-08",
@@ -1846,6 +1874,17 @@
         </div>
         <a class="event-cta" href="https://www.himssconference.com/" target="_blank" rel="noopener">Register &rarr;</a>
       </li>
+      <li class="event-card" data-event-start="2027-04-22" data-event-end="2027-04-22">
+        <div class="event-date">
+          <span class="event-month">Apr</span>
+          <span class="event-day">22</span>
+        </div>
+        <div class="event-info">
+          <p class="event-name">BIR AI Congress 2027</p>
+          <p class="event-meta">British Institute of Radiology, Royal National Hotel, London, United Kingdom &middot; Talk details to follow</p>
+        </div>
+        <a class="event-cta" href="https://www.mybir.org.uk/l/s/community-event?language=en_US&amp;id=a17QC00006SJaOpYAL" target="_blank" rel="noopener">Register &rarr;</a>
+      </li>
       <li class="event-card" data-event-start="2027-05-06" data-event-end="2027-05-08">
         <div class="event-date">
           <span class="event-month">May</span>
@@ -2007,6 +2046,7 @@
       <g class="city" data-country="USA" data-end="2027-04-08" data-code="CHI" data-code-pos="l" transform="translate(256.7 90.0)"><title>Chicago</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="-10" y="4" text-anchor="end">Chicago</text></g>
       <g class="city" data-country="USA" data-end="2027-11-18" data-code="CHI" data-code-pos="l" transform="translate(256.7 90.0)"><title>Chicago</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="-10" y="4" text-anchor="end">Chicago</text></g>
       <g class="city" data-country="United Kingdom" data-end="2027-02-25" data-code="LON" data-code-pos="l" transform="translate(496.7 63.4)"><title>London</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="-10" y="4" text-anchor="end">London</text></g>
+      <g class="city" data-country="United Kingdom" data-end="2027-04-22" data-code="LON" data-code-pos="l" transform="translate(496.7 63.4)"><title>London</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="-10" y="4" text-anchor="end">London</text></g>
       <g class="city" data-country="Lithuania" data-end="2027-02-27" data-code="BIR" data-code-pos="r" transform="translate(570.0 56.7)"><title>Birštonas</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="10" y="4" text-anchor="start">Birštonas</text></g>
       <g class="city" data-country="Poland" data-end="2027-05-08" data-code="KRK" data-code-pos="r" transform="translate(556.7 70.0)"><title>Kraków</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="10" y="4" text-anchor="start">Kraków</text></g>
       <g class="city" data-end="2027-09-07" data-code="SIN" data-code-pos="r" data-label-pos="l" transform="translate(790.0 203.4)"><title>Singapore</title><circle class="halo" r="11"/><circle class="pin" r="4.5"/><text x="10" y="4" text-anchor="start">Singapore</text></g>
@@ -2825,7 +2865,7 @@
         capCity.textContent = idx >= 0 ? (((cities[idx].querySelector('title') || {}).textContent || '') + (cities[idx].getAttribute('data-country') ? ', ' + cities[idx].getAttribute('data-country') : '')) : tx('.event-name');
       }
       if (idx === current) return; current = idx;
-      if (idx >= 0) cities[idx].parentNode.appendChild(cities[idx]); /* active pin on top: Las Vegas and Chicago have two pins each (2026-11-25) */
+      if (idx >= 0) cities[idx].parentNode.appendChild(cities[idx]); /* active pin on top: Las Vegas, Chicago and London have two pins each (2026-12-17) */
       flyTo(idx >= 0 ? cams[idx] : cfg.BASE, firstFly); firstFly = false;
       cities.forEach(function(c, i){ c.classList.toggle('is-active', i === idx); c.classList.toggle('is-visited', idx >= 0 && i < idx); });
       segs.forEach(function(sg, i){ sg.classList.toggle('on', i < idx); });
